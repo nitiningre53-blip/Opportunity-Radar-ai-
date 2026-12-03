@@ -262,7 +262,7 @@ export function RadarClient() {
               value={lookingFor}
               onChange={(e) => setLookingFor(e.target.value)}
               placeholder='e.g. "paid ML internship, remote, or AI hackathons"'
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder-slate-500"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:bg-slate-950"
             />
           </div>
 
@@ -279,7 +279,7 @@ export function RadarClient() {
               value={profile}
               onChange={(e) => setProfile(e.target.value)}
               placeholder="Course, year, college/city, skills, interests (e.g. 3rd year B.Tech CSE, Bengaluru, Python & React)"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder-slate-500"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:bg-slate-950"
             />
           </div>
         </div>
@@ -450,14 +450,17 @@ export function RadarClient() {
                         ? "bg-red-500"
                         : "bg-indigo-500 animate-pulse";
                 return (
-                  <span
+                  <a
                     key={p.url}
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     title={p.url}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] text-slate-600 transition hover:border-indigo-300 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-indigo-600 dark:hover:text-indigo-300"
                   >
                     <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
                     {p.label}
-                  </span>
+                  </a>
                 );
               })}
             </div>
